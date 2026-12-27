@@ -1,0 +1,27 @@
+# Local case files and build products
+/build/
+/cases/
+/private/
+/section-output/
+/cache/
+*.doc
+*.docx
+*.pdf
+*.stp
+*.step
+*.dxf
+*.dwg
+*.bak
+*.sldasm
+*.sldprt
+*.zip
+*.log
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

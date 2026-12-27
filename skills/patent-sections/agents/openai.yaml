@@ -1,0 +1,4 @@
+interface:
+  display_name: "专利附图与局部剖视"
+  short_description: "从实体 STEP 组织分级标号、剖切、放大和动作对照图"
+  default_prompt: "用 $patent-sections 核实 STEP 实例，按每张图需要说明的配合关系规划附图，核对剖切和引线。"

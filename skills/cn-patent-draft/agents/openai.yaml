@@ -1,0 +1,4 @@
+interface:
+  display_name: "机械发明专利五书"
+  short_description: "以交底材料和附图为依据，核对标记、编排五书并复查合订稿"
+  default_prompt: "用 $cn-patent-draft 整理已有交底，逐项核对背景、必要特征、实施例和附图，缺少依据处单列。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "中国发明专利挖掘与查新初筛"
+  short_description: "从论文和已有专利中提炼候选发明，逐项核对现有技术并设计验证"
+  default_prompt: "用 $cn-patent-innovation 从论文和旧申请中筛选下一件中国发明，给出最有威胁的对比文件和首个验证。"

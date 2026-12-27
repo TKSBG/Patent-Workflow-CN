@@ -1,0 +1,2 @@
+-r skills/patent-sections/scripts/local_section/requirements.txt
+python-docx==1.2.0

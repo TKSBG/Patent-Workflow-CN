@@ -1,0 +1,6 @@
+cadquery-ocp-novtk==7.9.3.1.1
+numpy==2.3.5
+ezdxf==1.4.5
+Pillow==13.0.0
+reportlab==4.4.9
+pypdfium2==5.13.0
