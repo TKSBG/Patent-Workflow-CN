@@ -1,8 +1,8 @@
-# CN Patent Workflow · 机械发明专利写作与出图
+# 专利撰写与出图工作流 · Patent Workflow CN
 
-**把工程交底写成能对图核查的五书工作稿。** 从一个具体动作入手，找出真正起作用的零件关系，再决定权利要求怎么写、附图剖哪里、哪些状态要放在一起看。
+**面向中国机械发明专利，从工程交底到五书和附图。** 从一个具体动作入手，找出真正起作用的零件关系，再决定权利要求怎么写、附图剖哪里、哪些状态要放在一起看。
 
-[看完整方法](docs/workflow.md) · [复制给 AI 的任务](docs/agent-prompts.md) · [下载演示成品](https://github.com/TKSBG/CN-Patent-Workflow/releases/latest) · [开源来源与致谢](THIRD_PARTY.md) · [MIT 许可](LICENSE)
+[看完整方法](docs/workflow.md) · [复制给 AI 的任务](docs/agent-prompts.md) · [下载演示成品](https://github.com/TKSBG/Patent-Workflow-CN/releases/latest) · [开源来源与致谢](THIRD_PARTY.md) · [MIT 许可](LICENSE)
 
 ![带导套的插销定位教具。左为总图，右侧两图沿同一剖面展示插销插入及提起。](examples/demo/preview.png)
 
@@ -44,13 +44,13 @@
 
 ## 先看结果，再动手
 
-[发行页](https://github.com/TKSBG/CN-Patent-Workflow/releases)提供五书样稿、矢量图册和含 STEP、DXF、Word、PDF 的完整教学包。只想看写法，可直接打开 [文字稿](examples/demo/draft.json)、[对应附图计划](examples/demo/section-plan.json) 和 [特征对照表](examples/demo/features.csv)。
+[发行页](https://github.com/TKSBG/Patent-Workflow-CN/releases)提供五书样稿、矢量图册和含 STEP、DXF、Word、PDF 的完整教学包。只想看写法，可直接打开 [文字稿](examples/demo/draft.json)、[对应附图计划](examples/demo/section-plan.json) 和 [特征对照表](examples/demo/features.csv)。
 
 使用 64 位 Python 3.12。在仓库根目录执行。以下为 Windows PowerShell 命令。
 
 ```powershell
-git clone https://github.com/TKSBG/CN-Patent-Workflow.git
-cd CN-Patent-Workflow
+git clone https://github.com/TKSBG/Patent-Workflow-CN.git
+cd Patent-Workflow-CN
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe run_demo.py
