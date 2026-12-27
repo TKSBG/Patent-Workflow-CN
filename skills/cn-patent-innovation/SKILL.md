@@ -25,3 +25,9 @@ description: "中国发明专利挖掘与查新初筛。用于从工程样机、
 - 先以通俗反例解释主推，再列优先、备选、暂缓的具体理由。区分值得研发、是否已能完整实施、是否宜立即申请。没有检索命中不保证新颖或授权，专利性与侵权/自由实施是不同问题。
 - 研究交接可保留原始数据路径、可复算脚本及负例。写交底时用 [技术反驳与验证](references/engineering.md) 中的交底检查，标清既有事实、建议增加的特征和补证计划。只在相关时提示时序、职务成果、发明人真实贡献和使用授权。没有必要就不复制个人材料。
 - 给出一条会改变结论的后续判据。若公开迫近，优先整理能实施的技术说明并核对披露时间，不把完成全部试验当作普遍申请前置条件。
+
+## 开源方法来源
+
+- 发明点筛选和交底自检参考 [handsomestWei 的 patent-disclosure-skill](https://github.com/handsomestWei/patent-disclosure-skill/blob/3d0b1e2db14c30cf78005c3ecc34b0b480e0c1cb/SKILL.md)，实际查阅了 [fuzhenghuan-code 的分叉](https://github.com/fuzhenghuan-code/patent-skill/blob/3d0b1e2db14c30cf78005c3ecc34b0b480e0c1cb/SKILL.md)。[原作 MIT 声明](licenses/patent-disclosure-skill.txt)
+- 特征拆解、检索词、引证追踪与证据对照参考 [Alexander Ouellet 的 patent-prior-art](https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/patent-prior-art/SKILL.md)。[原作 MIT 声明](licenses/patent-prior-art.txt)
+- 反例与低成本验证沿用科研工作流的做法，TRIZ 工具来源见 [TKSBG / RELAY-6](https://github.com/TKSBG/relay-6-long-horizon-research/tree/9731c41ea9512328a6d17d0571e5948019295414/resources/triz)。本技能另写了互斥实施例分组、公开日期和证据字段检查，未附带 TRIZ 数据包。

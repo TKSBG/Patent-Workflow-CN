@@ -2,7 +2,7 @@
 
 **把工程交底写成能对图核查的五书工作稿。** 从一个具体动作入手，找出真正起作用的零件关系，再决定权利要求怎么写、附图剖哪里、哪些状态要放在一起看。
 
-[看完整方法](docs/workflow.md) · [复制给 AI 的任务](docs/agent-prompts.md) · [下载演示成品](https://github.com/TKSBG/CN-Patent-Workflow/releases/latest) · [MIT 许可](LICENSE)
+[看完整方法](docs/workflow.md) · [复制给 AI 的任务](docs/agent-prompts.md) · [下载演示成品](https://github.com/TKSBG/CN-Patent-Workflow/releases/latest) · [开源来源与致谢](THIRD_PARTY.md) · [MIT 许可](LICENSE)
 
 ![带导套的插销定位教具。左为总图，右侧两图沿同一剖面展示插销插入及提起。](examples/demo/preview.png)
 
@@ -17,6 +17,17 @@
 | 实体 STEP 装配 | 从总图拆到组件，局部剖切、圆形放大、同视角动作对照，检查引线命中 | [patent-sections](skills/patent-sections/SKILL.md) |
 
 三个技能可分别使用。Python 工具在本地运行，无需模型 API 或 CAD 桌面软件即可复现示例。引线落点、预期实体、视图、剖切和正文须由作者或助手根据实际资料指定。
+
+## 开源 Skill 来源与致谢
+
+| 本项目用到的环节 | 来源与作者 | 具体关系 |
+| --- | --- | --- |
+| 发明挖掘与交底 | [handsomestWei / patent-disclosure-skill](https://github.com/handsomestWei/patent-disclosure-skill)，经 [fuzhenghuan-code 的分叉](https://github.com/fuzhenghuan-code/patent-skill) 查阅 | 参考从项目资料筛选发明点、整理交底和自检的流程 |
+| 现有技术检索 | [SkillMedev / patent-prior-art](https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/patent-prior-art/SKILL.md) · Alexander Ouellet | 参考特征拆解、分类号检索、引证追踪与逐项证据对照 |
+| 中文撰写调研 | [Huang Xinzhe / cn-patent-drafting](https://github.com/HuangXinzhe/cn-patent-drafting) | 前期查阅了中文交底和权项支持检查流程。五书排版和核对脚本由本项目编写 |
+| STEP 专利附图 | [品胜 AI Lab / china-patent-figure-skill](https://github.com/PisenAILab/china-patent-figure-skill) | 本项目将原先为该技能增写的 Route C 整理为独立的局剖、放大和动作对照工具 |
+
+感谢以上作者和维护者。[完整出处与许可证](THIRD_PARTY.md)列出对应版本、版权声明，以及 TRIZ、剖视消隐与建模工具的来源。
 
 ## 先看结果，再动手
 
@@ -70,5 +81,3 @@ python skills/cn-patent-draft/scripts/compose.py examples/demo/draft.json exampl
 教具、数据与对照记录均为教学构造。示例只验证两种静态几何状态，未做实物实验。引线命中一个零件后，仍需辨认它是否指向正确的孔或台阶。Word 中使用高分辨率 PNG，保留独立矢量 PDF 与 DXF。复杂公式、人工补图、原有模板和递交格式另行复核。
 
 请将未公开材料放在仓库之外。不要把真案原件、身份信息或保密模型发到公开 Issue。脚本不能判定新颖性、创造性、授权前景或能否递交。
-
-剖视工具由为 [PisenAILab/china-patent-figure-skill](https://github.com/PisenAILab/china-patent-figure-skill) 增写的本地 Route C 独立整理。感谢品胜 AI Lab。详见[来源及第三方声明](THIRD_PARTY.md)。

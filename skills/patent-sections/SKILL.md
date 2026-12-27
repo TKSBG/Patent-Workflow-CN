@@ -13,4 +13,8 @@ description: 根据实体 STEP 装配生成专利附图，支持模块分级标�
 4. 在 `checks.json` 核对源摘要、`partial`、`audit_leaders`、各图的切前切后体积及命中结果。打开图册检查关键轮廓、贴合面、引线、同页多图留白和缩印可读性。射线命中了某个零件，仍需确认引出的正是正文所说的孔、槽或台阶。
 5. 交付审核过的图册、可编辑 DXF、预览、图名表、标记表和检查报告。用于组装文稿时加 `--book-images`，凭报告中的每图摘要核对插图版本。列出遗漏、疑点和人工修订。脚本只核查图纸的部分几何及排版问题。
 
-这个技能由本地 Route C 独立整理，直接调用 Python 脚本。无需安装上游的 Web 应用、MCP 或其他绘图流程。
+## 扩展基础和方法来源
+
+本技能由为[品胜 AI Lab 的 china-patent-figure-skill](https://github.com/PisenAILab/china-patent-figure-skill/tree/6ced175436a557f0e27c0f12eaff42844f76d7fc) 增写的 Route C 整理而来。沿用上游按计划出图和检查的思路。本版使用独立的剖切计划与检查报告，直接调用 Python 脚本，无需上游 A/B 流程、Web 应用或 MCP。[上游 MIT 声明](licenses/china-patent-figure-skill.txt)
+
+剖切视向与隐藏线消除方法参考 [GB-Mechanical-Skills 的 section_hlr.py](https://github.com/TKSBG/GB-Mechanical-Skills/blob/899618424df491c5fe10168cbd5ecb1e3a3314c4/skills/mechanical-engineering-drawing/scripts/section_hlr.py)，原脚本出自 [DimSift v0.3.0](https://github.com/TKSBG/DimSift/blob/v0.3.0/skills/view-planning/scripts/section_hlr.py)，采用 [Apache-2.0](https://github.com/TKSBG/DimSift/blob/v0.3.0/LICENSE)。本技能未打包该脚本。

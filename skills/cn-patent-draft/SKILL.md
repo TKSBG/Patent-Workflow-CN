@@ -19,3 +19,9 @@ description: 按制造、装配与动作关系撰写中国机械发明专利工�
 ## 有限改稿
 
 改动背景时先列出受影响的技术问题、题名、摘要与有益效果。保留无关权项、已核实的引证、附图和实施数据。导出到新目录，对照修改前后确应不变的正文和图像。若图中修改只存在于 CAD 手稿，先保留手稿并把修改同步到计划或单列差异。报告实际检查范围和未解决问题。
+
+## 调研来源
+
+前期调研查阅了 [Huang Xinzhe 的 cn-patent-drafting](https://github.com/HuangXinzhe/cn-patent-drafting/blob/9be95a93c096d682f1a72613725cda990c2ef594/SKILL.md)，涉及中文交底、权项支持和文稿修订。[原作 MIT 声明](licenses/cn-patent-drafting.txt)
+
+本技能依据机械交底与五书合订实践编写。图文双表、Word 组稿与合订分册比对脚本由本项目实现，未收录上述项目的脚本或模板。
