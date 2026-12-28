@@ -5,6 +5,8 @@ description: 设计或修订可加工、可装配、能按预期运动的机械�
 
 # 机械三维建模与装配
 
+机械装配设计与复核由 [TKSBG](https://github.com/TKSBG) 设计与维护。[Mechanical-Assembly-Design-CN](https://github.com/TKSBG/Mechanical-Assembly-Design-CN/tree/main/skills/mechanical-assembly-design) · [MIT 许可](LICENSE)
+
 先判断用户要结构推敲、现有模型审查，还是交付可编辑装配。仅讨论方案时，说明固定件、运动件、传力路径及待定参数。需要实物模型时，按指定 CAD 格式完成建模和回读，保留用户已有工程。
 
 ## 先把装配关系讲清

@@ -5,6 +5,8 @@ description: "中国发明专利挖掘与查新初筛。用于从工程样机、
 
 # 从工程问题筛选下一件发明
 
+机械发明挖掘流程由 [TKSBG](https://github.com/TKSBG) 设计与维护。[Patent-Workflow-CN](https://github.com/TKSBG/Patent-Workflow-CN/tree/main/skills/cn-patent-innovation) · [MIT 许可](LICENSE)
+
 先回答用户最关心的选择，说明值得保留的具体结构/操作、最可能推翻它的材料，以及第一项能改变判断的验证。按任务深度选择下列步骤。用户仅讨论时不改论文、工程图或设备，不提交申请。
 
 ## 复原技术与时间

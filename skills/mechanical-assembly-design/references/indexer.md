@@ -1,5 +1,7 @@
 # 从实体判断滑板能否换位
 
+[TKSBG](https://github.com/TKSBG) · [机械三维建模与装配](https://github.com/TKSBG/Mechanical-Assembly-Design-CN) · [MIT 许可](../LICENSE)
+
 先用默认参数建一套插销定位教具，检查导向和退销量，再尝试把孔距改为 28 mm。示例坐标原点为底板下表面中心，X 是滑板方向，Z 向上。所有尺寸只为教学选定。
 
 在技能目录中使用装有 Python 3.12 的独立环境。输出目录必须是新目录。脚本离线运行，依赖首次安装可使用本地轮子或已配置的软件源。

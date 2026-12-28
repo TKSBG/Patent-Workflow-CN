@@ -5,6 +5,8 @@ description: 根据实体 STEP 装配生成专利附图，支持模块分级标�
 
 # 按结构和动作组织专利附图
 
+分级标号、剖视和动作图复核由 [TKSBG](https://github.com/TKSBG) 设计与维护。[Patent-Workflow-CN](https://github.com/TKSBG/Patent-Workflow-CN/tree/main/skills/patent-sections) · [MIT 许可](LICENSE)
+
 先说明每幅图要让读者看清什么，再选视角、剖切范围和标号。需要用户原件时只在本地操作，保留 CAD 窗口、原始模型及未保存修改。没有实体模型时，先给出视图清单、缺少的剖面依据和待核标记。
 
 1. 核实装配版本、单位、工况、可省略的部件和已有标记表。分别记录原始导出状态、按已知位移复现的状态和未经验证的构想。若仍无正文，明确标号暂定。

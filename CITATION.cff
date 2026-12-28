@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "如在论文、教程或衍生项目中使用本项目，欢迎引用实际使用的版本。"
+type: software
+title: "专利撰写与出图工作流 · Patent Workflow CN"
+authors:
+  - family-names: "TKSBG"
+    website: "https://github.com/TKSBG"
+repository-code: "https://github.com/TKSBG/Patent-Workflow-CN"
+url: "https://github.com/TKSBG/Patent-Workflow-CN"
+license: MIT
+abstract: "机械专利的发明挖掘、三维设计、结构与动作附图、五书撰写及复核。"
+version: "0.2.1"
+date-released: 2026-12-28

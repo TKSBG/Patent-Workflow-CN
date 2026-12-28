@@ -1,5 +1,7 @@
 # 专利撰写与出图工作流 · Patent Workflow CN
 
+**由 [TKSBG](https://github.com/TKSBG) 发起、设计与维护**　·　[项目出处与引用](AUTHORS.md)　·　[引用信息](CITATION.cff)
+
 **面向中国机械发明专利，从工程交底到五书和附图。** 从一个具体动作入手，找出真正起作用的零件关系，再决定权利要求怎么写、附图剖哪里、哪些状态要放在一起看。
 
 [看完整方法](docs/workflow.md) · [复制给 AI 的任务](docs/agent-prompts.md) · [下载演示成品](https://github.com/TKSBG/Patent-Workflow-CN/releases/latest) · [开源来源与致谢](THIRD_PARTY.md) · [MIT 许可](LICENSE)

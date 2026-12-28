@@ -5,6 +5,8 @@ description: 按制造、装配与动作关系撰写中国机械发明专利工�
 
 # 从工程交底写到五书
 
+五书撰写与图文复核由 [TKSBG](https://github.com/TKSBG) 设计与维护。[Patent-Workflow-CN](https://github.com/TKSBG/Patent-Workflow-CN/tree/main/skills/cn-patent-draft) · [MIT 许可](LICENSE)
+
 先辨认用户要讨论方案、只改一段、核对图文，还是要整套五书。保留原件和人工改图。只做当前需要的部分，不替用户提交申请。
 
 ## 开稿顺序
