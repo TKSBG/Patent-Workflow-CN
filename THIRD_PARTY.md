@@ -26,7 +26,7 @@
 
 `patent-sections` 源于为上述版本增写的本地 Route C。上游提供按计划出图、标记引线、出图检查的工作方式。独立版围绕模块分级标号、局部剖切、圆形放大和跨工况对照展开，并增加了单图导出与五书衔接。未打包上游 A/B 流程、Web 服务、样件或验收套件。两边的计划格式和检查结果独立。
 
-剖切视向和消隐参考了 [TKSBG / GB-Mechanical-Skills 的机械制图技能](https://github.com/TKSBG/GB-Mechanical-Skills/blob/899618424df491c5fe10168cbd5ecb1e3a3314c4/skills/mechanical-engineering-drawing/scripts/section_hlr.py)。其中的 `section_hlr.py` 来自 [TKSBG / DimSift v0.3.0 的 view-planning](https://github.com/TKSBG/DimSift/blob/v0.3.0/skills/view-planning/scripts/section_hlr.py)。两处脚本内容一致，均采用 Apache-2.0，见 [GB-Mechanical-Skills 许可](https://github.com/TKSBG/GB-Mechanical-Skills/blob/899618424df491c5fe10168cbd5ecb1e3a3314c4/LICENSE)和 [DimSift 许可](https://github.com/TKSBG/DimSift/blob/v0.3.0/LICENSE)。本仓库未附带该脚本。
+剖切视向和消隐参考了 [TKSBG / GB-Mechanical-Skills 的机械制图技能](https://github.com/TKSBG/GB-Mechanical-Skills/blob/899618424df491c5fe10168cbd5ecb1e3a3314c4/skills/mechanical-engineering-drawing/scripts/section_hlr.py)。其中的 `section_hlr.py` 来自 [TKSBG / DimSift v0.3.0 的 view-planning](https://github.com/TKSBG/DimSift/blob/3e9daad4e6efdb0db93bc6715ec6431635be169f/skills/view-planning/scripts/section_hlr.py)。两处脚本内容一致，均采用 Apache-2.0，见 [GB-Mechanical-Skills 许可](https://github.com/TKSBG/GB-Mechanical-Skills/blob/899618424df491c5fe10168cbd5ecb1e3a3314c4/LICENSE)和 [DimSift 许可](https://github.com/TKSBG/DimSift/blob/3e9daad4e6efdb0db93bc6715ec6431635be169f/LICENSE)。本仓库未附带该脚本。
 
 ## 研究方法与辅助工具
 

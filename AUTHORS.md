@@ -6,7 +6,7 @@
 
 建议注明项目名、所用版本和对应发布页。当前版本的引用示例如下。
 
-> TKSBG. 专利撰写与出图工作流. v0.2.1. GitHub, 2026. [Patent-Workflow-CN](https://github.com/TKSBG/Patent-Workflow-CN/releases/tag/v0.2.1).
+> TKSBG. 专利撰写与出图工作流. v0.2.2. GitHub, 2026. [Patent-Workflow-CN](https://github.com/TKSBG/Patent-Workflow-CN/releases/tag/v0.2.2).
 
 使用其他版本时请替换版本号和链接。未发行的版本可用提交链接。仓库根目录提供 [CITATION.cff](CITATION.cff)。
 

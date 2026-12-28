@@ -9,5 +9,5 @@ repository-code: "https://github.com/TKSBG/Patent-Workflow-CN"
 url: "https://github.com/TKSBG/Patent-Workflow-CN"
 license: MIT
 abstract: "机械专利的发明挖掘、三维设计、结构与动作附图、五书撰写及复核。"
-version: "0.2.1"
+version: "0.2.2"
 date-released: 2026-12-28
