@@ -52,6 +52,10 @@ def check_plates(plan, report):
         require(len(hits) == count and all(h["ok"] for h in hits), f"Hits: {hits}")
         actual = {str(h["num"]): h["body"] for h in hits}
         require(len(actual) == count and actual == cfg["expect"], f"Targets: {actual}")
+        arrow_ids = set(map(str, cfg.get("group_arrows", [])))
+        tips = {k: "arrow" if k in arrow_ids else "dot" for k in actual}
+        require(fig["tip_types"] == tips, f"Wrong tip type: {tips}")
+    require(set(figures[0]["tip_types"].values()) == {"arrow"}, "Module arrows missing")
     _, down, up = plan["figures"]
     for key in ("view", "right", "remove_box", "cut_ids"):
         require(down.get(key) == up.get(key), f"Different section {key}")
@@ -65,6 +69,18 @@ def check_plates(plan, report):
         audit = doc.audit()
         require(not audit.errors and not audit.fixes, f"DXF audit failed for {page}")
         require(len(doc.modelspace()) > 0, f"Empty DXF: {page}")
+        wide = [obj for obj in doc.modelspace().query("LWPOLYLINE") if obj.has_width]
+        heads = [obj for obj in wide if not obj.closed]
+        dots = [obj for obj in wide if obj.closed and obj.dxf.const_width > 0]
+        require(len(dots) == (0 if page == pages[0] else 8), f"Dot count mismatch: {page}")
+        require(len(wide) == len(dots) + len(heads), f"Unexpected leader type: {page}")
+        expected = figures[0]["anchors_mm"] if page == pages[0] else []
+        require(len(heads) == len(expected), f"Arrow count mismatch: {page}")
+        for head, (num, x, y) in zip(heads, expected, strict=True):
+            pts = head.get_points("xyse")
+            require(len(pts) == 2 and pts[0][2] > 0 and pts[0][3] == 0,
+                    f"Invalid taper: {num}")
+            require(math.dist((x, y), pts[1][:2]) < 1e-6, f"Arrow moved: {num}")
 
 
 def check_pairs(parts, state):

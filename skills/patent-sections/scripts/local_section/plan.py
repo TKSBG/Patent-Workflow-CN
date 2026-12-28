@@ -91,6 +91,13 @@ def _check_leaders(fig, parts, audit):
         for elbow in item[4:]:
             _vector(elbow, (2,), "elbow")
         used.add(key)
+    groups = fig.get("group_arrows", [])
+    if not isinstance(groups, list) or any(type(g) not in (str, int) for g in groups):
+        raise ValueError("group_arrows must be an array of reference numbers")
+    if len(set(map(str, groups))) != len(groups) or not set(map(str, groups)) <= used:
+        raise ValueError("group_arrows must contain distinct leaders of this view")
+    if groups and not audit:
+        raise ValueError("Enable audit_leaders for group_arrows")
     if set(fig.get("expect", {})) - used:
         raise ValueError(f"Unexpected reference in expect for figure {fig['number']}")
     return used

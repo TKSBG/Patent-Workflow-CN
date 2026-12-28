@@ -1,0 +1,4 @@
+interface:
+  display_name: "机械三维建模与装配"
+  short_description: "设计可加工、能运动的机械装配，复核孔系、连接、配合和模型交付"
+  default_prompt: "请用 $mechanical-assembly-design 检查这套机械装配，改好定位、紧固和运动关系，交付可编辑模型并列明验证范围。"

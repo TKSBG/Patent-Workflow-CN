@@ -1,0 +1,43 @@
+{
+  "units": "mm",
+  "holes": [
+    {
+      "id": "合成试件-背板",
+      "min_web": 1.2,
+      "cuts": [
+        {"id": "H1", "x": 0, "y": 0, "diameter": 6, "z0": 0, "z1": 12},
+        {"id": "H1", "x": 0, "y": 0, "diameter": 10, "z0": 8, "z1": 12},
+        {"id": "H2", "x": 9, "y": 0, "diameter": 4, "z0": 4, "z1": 12}
+      ]
+    }
+  ],
+  "assembly": {
+    "root": "底座",
+    "instances": ["底座", "导轨", "滑块"],
+    "interfaces": [
+      {"a": "底座", "b": "导轨", "kind": "fixed", "location": "定位台阶及端面", "retention": "两枚底部螺钉", "mate_ok": true},
+      {"a": "导轨", "b": "滑块", "kind": "moving", "location": "燕尾导向面", "retention": "包络导槽和可拆端挡", "dof": "沿 X 平移", "fixed_in_owner": false, "fixed_at_top": true, "mate_ok": true},
+      {"a": "底座", "b": "滑块", "kind": "contact", "state": "回零时抵住缓冲面"}
+    ]
+  },
+  "states": {
+    "required": ["回零", "中途", "伸出", "复位"],
+    "check_interference": ["回零", "伸出"],
+    "observed": [
+      {"id": "回零", "rebuilt": true, "target": 0, "actual": 0, "tolerance": 0.01, "collisions": 0},
+      {"id": "中途", "rebuilt": true, "target": 12, "actual": 12.003, "tolerance": 0.01},
+      {"id": "伸出", "rebuilt": true, "target": 24, "actual": 24, "tolerance": 0.01, "collisions": 0},
+      {"id": "复位", "rebuilt": true, "target": 0, "actual": 0, "tolerance": 0.01}
+    ]
+  },
+  "package": {
+    "main": "fixture.asm",
+    "files": ["fixture.asm", "parts/bed.prt", "parts/rail.prt", "parts/slider.prt"],
+    "links": [["fixture.asm", "parts/bed.prt"], ["fixture.asm", "parts/rail.prt"], ["fixture.asm", "parts/slider.prt"]]
+  },
+  "step": {
+    "tolerance": 0.001,
+    "native": [[0,0,0,100,60,12], [15,20,12,85,40,20], [15,17,18,35,43,28]],
+    "imported": [[15,17,18,35,43,28], [0,0,0,100,60,12], [15,20,12,85,40,20]]
+  }
+}

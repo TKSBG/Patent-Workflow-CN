@@ -56,6 +56,7 @@ def compute(plan, aliases, version, cache, only):
     layout = {
         "number",
         "caption",
+        "group_arrows",
         "leaders",
         "marks",
         "weight",

@@ -13,6 +13,12 @@ description: 根据实体 STEP 装配生成专利附图，支持模块分级标�
 4. 在 `checks.json` 核对源摘要、`partial`、`audit_leaders`、各图的切前切后体积及命中结果。打开图册检查关键轮廓、贴合面、引线、同页多图留白和缩印可读性。射线命中了某个零件，仍需确认引出的正是正文所说的孔、槽或台阶。
 5. 交付审核过的图册、可编辑 DXF、预览、图名表、标记表和检查报告。用于组装文稿时加 `--book-images`，凭报告中的每图摘要核对插图版本。列出遗漏、疑点和人工修订。脚本只核查图纸的部分几何及排版问题。
 
+## 逐图复核
+
+- 按[标号覆盖](references/view-coverage.md)从装配清单独立列出应标件，逐图对照。安装图说明连接，原理图交代作用关系，动作图交代状态改变。改变视向或局剖范围后重新确认目标露出了足够的面积。
+- 通过 [group_arrows](references/modular-numbering.md#箭头和区域标记的选择)在总图和拆图指出模块。三维局剖保留外形，配合面用完整平剖补足。按[母图索引](references/local-sections.md#母图和局部图的对应关系)检查独立局部图的出处。
+- 改完模型后按[改模重投与机械序号回读](references/revision-readback.md)检查重投文件、标号、动作和版面。用户指定中望机械时，使用相应集成和真实机械命令，区分普通 DXF 引线和机械对象。仅离线检查时说明哪些内容还未实测。
+
 ## 扩展基础和方法来源
 
 本技能由为[品胜 AI Lab 的 china-patent-figure-skill](https://github.com/PisenAILab/china-patent-figure-skill/tree/6ced175436a557f0e27c0f12eaff42844f76d7fc) 增写的 Route C 整理而来。沿用上游按计划出图和检查的思路。本版使用独立的剖切计划与检查报告，直接调用 Python 脚本，无需上游 A/B 流程、Web 应用或 MCP。[上游 MIT 声明](licenses/china-patent-figure-skill.txt)

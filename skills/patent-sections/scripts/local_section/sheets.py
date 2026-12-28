@@ -171,6 +171,46 @@ class Page:
         self.doc.saveas(root / "DXF" / ("sheet_%02d.dxf" % self.no))
 
 
+def outside_tip(previous, guide, contours, gap=1.35):
+    """Stop short of the first visible contour along the final leader segment."""
+    x, y = previous
+    dx, dy = guide[0] - x, guide[1] - y
+    length = math.hypot(dx, dy)
+    limit = float("inf")
+    for curve in contours:
+        for a, b in zip(curve, curve[1:]):
+            ux, uy = b[0] - a[0], b[1] - a[1]
+            det = dx * uy - dy * ux
+            if abs(det) < 1e-10:
+                continue
+            ax, ay = a[0] - x, a[1] - y
+            t, s = (ax * uy - ay * ux) / det, (ax * dy - ay * dx) / det
+            if 0 <= t <= 1 + 1e-7 and -1e-7 <= s <= 1 + 1e-7:
+                limit = min(limit, t)
+    if not math.isfinite(limit) or length * limit < 4.5 + gap:
+        raise ValueError("Move the arrow elbow outside the target and allow space for its head")
+    scale = limit - gap / length
+    return (x + dx * scale, y + dy * scale)
+
+
+def draw_arrow(page, previous, tip, layer):
+    """Use a taper in DXF. Both formats share the same arrowhead base and tip."""
+    length = math.dist(previous, tip)
+    ux, uy = ((tip[i] - previous[i]) / length for i in (0, 1))
+    x, y = tip
+    bx, by = x - 3.1 * ux, y - 3.1 * uy
+    attr = page.layer(layer, 0.18)
+    page.m.add_lwpolyline([(bx, by, 1.1, 0), (x, y, 0, 0)], format="xyse", dxfattribs=attr)
+    p = page.pdf.beginPath()
+    p.moveTo(x * mm, y * mm)
+    for t in (-0.55, 0.55):
+        px, py = bx - t * uy, by + t * ux
+        p.lineTo(px * mm, py * mm)
+        page.bounds(px, py, 0.1, 0.1)
+    p.close()
+    page.pdf.drawPath(p, fill=1, stroke=0)
+
+
 def draw(page, cfg, d, parts, caption=True):
     no = cfg["number"]
     pre = "F%02d_" % no
@@ -187,6 +227,9 @@ def draw(page, cfg, d, parts, caption=True):
     leaders = []
     texts = []
     dots = []
+    guides = []
+    arrows = set(map(str, cfg.get("group_arrows", [])))
+    contours = [[pos(q) for q in line] for line in d["lines"]]
     numbers = []
     # Reserve a consistent outside column on each side, preserving old short-label placements.
     long_marks = max((len(str(q[0])) for q in cfg.get("leaders", [])), default=0) >= 3
@@ -227,6 +270,10 @@ def draw(page, cfg, d, parts, caption=True):
             shelf_y = ly - 1.75
             path[:2] = [(lx + sign * span, shelf_y), (lx - sign * span, shelf_y)]
             ly += 1.63
+        guides.append((x, y))
+        if str(num) in arrows:
+            x, y = outside_tip(path[-2], (x, y), contours)
+            path[-1] = (x, y)
         leaders.append(path)
         texts.append((lx, ly, str(num)))
         dots.append((x, y))
@@ -256,15 +303,18 @@ def draw(page, cfg, d, parts, caption=True):
     hatch = [t for l in d["hatch"] for t in split_hatch([pos(q) for q in l], links)]
     if hatch:
         page.paths(hatch, pre + "SECTION", 0.15)
-    page.paths([[pos(q) for q in l] for l in d["lines"]], pre + "VISIBLE", cfg.get("weight", 0.34))
+    page.paths(contours, pre + "VISIBLE", cfg.get("weight", 0.34))
     if "detail" in cfg:
         page.circle(cx, cy, cfg["detail"][2] * sc, pre + "DETAIL", 0.20)
     for mx, my, r in cfg.get("marks", []):
         page.circle(*pos((mx, my)), r * sc, pre + "DETAIL", 0.18)
     if leaders:
         page.paths(leaders, pre + "LEADER", 0.22)
-    for x, y in dots:
-        page.circle(x, y, 0.49, pre + "LEADER", dot=True)
+    for num, path in zip(numbers, leaders):
+        if str(num) in arrows:
+            draw_arrow(page, path[-2], path[-1], pre + "LEADER")
+        else:
+            page.circle(*path[-1], 0.49, pre + "LEADER", dot=True)
     for x, y, s in texts:
         page.text(x, y, s, 5.25, pre + "REFERENCE")
     if caption:
@@ -296,6 +346,8 @@ def draw(page, cfg, d, parts, caption=True):
         new_faces=d["cut_faces"],
         cut_volume_mm3_before_after=d["cuts"],
         visible_hatch_sources_before_crop=d["visible_hatch_parts"],
+        representative_mm=[(num, *pt) for num, pt in zip(numbers, guides)],
+        tip_types={str(n): "arrow" if str(n) in arrows else "dot" for n in numbers},
         anchors_mm=[(num, *pt) for num, pt in zip(numbers, dots)],
     )
 
